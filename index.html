@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymShare - Rent Portable Gym Equipment Anywhere</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fafafa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e53e3e;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #c53030;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #666;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            border-color: #e53e3e;
+            color: #e53e3e;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .search-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-field label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .search-field input, .search-field select {
+            padding: 0.875rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-field input:focus, .search-field select:focus {
+            outline: none;
+            border-color: #e53e3e;
+        }
+
+        .btn-search {
+            background: #e53e3e;
+            color: white;
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-search:hover {
+            background: #c53030;
+            transform: translateY(-2px);
+        }
+
+        /* Categories */
+        .categories {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #2d3748;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-color: #e53e3e;
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #e53e3e, #f56565);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+        }
+
+        .category-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .category-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Featured Equipment */
+        .featured {
+            padding: 4rem 0;
+            background: #f7fafc;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .equipment-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .equipment-image {
+            height: 200px;
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .equipment-content {
+            padding: 1.5rem;
+        }
+
+        .equipment-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .equipment-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .equipment-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #e53e3e;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: #f6ad55;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #e53e3e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .step h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .step p {
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            color: #cbd5e0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #e53e3e;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">GymShare</a>
+            <ul class="nav-links">
+                <li><a href="#browse">Browse</a></li>
+                <li><a href="#how-it-works">How it Works</a></li>
+                <li><a href="#" onclick="openModal('listModal')">List Equipment</a></li>
+                <li><a href="#support">Support</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-secondary" onclick="openModal('loginModal')">Sign In</a>
+                <a href="#" class="btn btn-primary" onclick="openModal('signupModal')">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Rent Gym Equipment<br>Anywhere You Go</h1>
+            <p>Access portable fitness equipment from local owners in any city. Perfect for digital nomads and fitness enthusiasts on the move.</p>
+            
+            <div class="search-box">
+                <div class="search-form">
+                    <div class="search-field">
+                        <label>Location</label>
+                        <input type="text" placeholder="Enter city or address" id="locationInput">
+                    </div>
+                    <div class="search-field">
+                        <label>Check-in</label>
+                        <input type="date" id="checkinDate">
+                    </div>
+                    <div class="search-field">
+                        <label>Check-out</label>
+                        <input type="date" id="checkoutDate">
+                    </div>
+                    <button class="btn-search" onclick="searchEquipment()">
+                        <i data-lucide="search"></i>
+                        Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="browse">
+        <div class="container">
+            <h2 class="section-title">Browse Equipment Categories</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterByCategory('resistance')">
+                    <div class="category-icon">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <h3>Resistance Training</h3>
+                    <p>Bands, tubes, loops for strength training</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('weights')">
+                    <div class="category-icon">
+                        <i data-lucide="dumbbell"></i>
+                    </div>
+                    <h3>Free Weights</h3>
+                    <p>Adjustable dumbbells, kettlebells</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('yoga')">
+                    <div class="category-icon">
+                        <i data-lucide="heart"></i>
+                    </div>
+                    <h3>Yoga & Flexibility</h3>
+                    <p>Mats, blocks, straps, foam rollers</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('cardio')">
+                    <div class="category-icon">
+                        <i data-lucide="activity"></i>
+                    </div>
+                    <h3>Cardio Equipment</h3>
+                    <p>Jump ropes, agility ladders</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('suspension')">
+                    <div class="category-icon">
+                        <i data-lucide="anchor"></i>
+                    </div>
+                    <h3>Suspension Training</h3>
+                    <p>TRX systems, suspension trainers</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('portable')">
+                    <div class="category-icon">
+                        <i data-lucide="briefcase"></i>
+                    </div>
+                    <h3>Portable Machines</h3>
+                    <p>Compact multi-gym systems</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Equipment -->
+    <section class="featured">
+        <div class="container">
+            <h2 class="section-title">Featured Equipment Near You</h2>
+            <div class="equipment-grid" id="equipmentGrid">
+                <!-- Equipment cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How GymShare Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Search & Discover</h3>
+                    <p>Find portable gym equipment near your location using our smart search filters and availability calendar.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Book & Pay Securely</h3>
+                    <p>Select your dates, communicate with the owner, and pay securely through our platform with insurance coverage.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Pickup & Workout</h3>
+                    <p>Meet the owner for pickup or delivery, enjoy your workout, and return the equipment as scheduled.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Review & Repeat</h3>
+                    <p>Rate your experience and the equipment quality to help other users make informed decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="support">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GymShare</h3>
+                    <p>Connecting fitness enthusiasts with portable gym equipment anywhere in the world.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>For Renters</h3>
+                    <ul>
+                        <li><a href="#">How to Rent</a></li>
+                        <li><a href="#">Safety Guidelines</a></li>
+                        <li><a href="#">Insurance Coverage</a></li>
+                        <li><a href="#">Cancellation Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>For Owners</h3>
+                    <ul>
+                        <li><a href="#" onclick="openModal('listModal')">List Your Equipment</a></li>
+                        <li><a href="#">Earning Calculator</a></li>
+                        <li><a href="#">Owner Protection</a></li>
+                        <li><a href="#">Best Practices</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Trust & Safety</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GymShare. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Sign In to GymShare</h2>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="Enter your password">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign In</button>
+            <p style="text-align: center; margin-top: 1rem; color: #666;">
+                Don't have an account? <a href="#" onclick="closeModal('loginModal'); openModal('signupModal')" style="color: #e53e3e;">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Join GymShare</h2>
+                <button class="close-btn" onclick="closeModal('signupModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="Create a password">
+            </div>
+            <div class="form-group">
+                <label>I am a:</label>
+                <select>
+                    <option>Fitness Enthusiast/Renter</option>
+                    <option>Equipment Owner</option>
+                    <option>Both</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create Account</button>
+            <p style="text-align: center; margin-top: 1rem; color: #666;">
+                Already have an account? <a href="#" onclick="closeModal('signupModal'); openModal('loginModal')" style="color: #e53e3e;">Sign in</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- List Equipment Modal -->
+    <div id="listModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">List Your Equipment</h2>
+                <button class="close-btn" onclick="closeModal('listModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Equipment Name</label>
+                <input type="text" placeholder="e.g., Adjustable Dumbbells Set">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select>
+                    <option>Resistance Training</option>
+                    <option>Free Weights</option>
+                    <option>Yoga & Flexibility</option>
+                    <option>Cardio Equipment</option>
+                    <option>Suspension Training</option>
+                    <option>Portable Machines</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea placeholder="Describe your equipment, condition, and any special features..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Daily Rate ($)</label>
+                <input type="number" placeholder="e.g., 15">
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" placeholder="Enter your city or address">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">List Equipment</button>
+            <p style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                By listing, you agree to our terms and insurance coverage policies.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Sample equipment data
+        const equipmentData = [
+            {
+                id: 1,
+                name: "Adjustable Dumbbells Set",
+                category: "weights",
+                location: "Downtown Lagos",
+                price: 25,
+                rating: 4.8,
+                reviews: 23,
+                image: "🏋️",
+                available: true
+            },
+            {
+                id: 2,
+                name: "Resistance Bands Kit",
+                category: "resistance",
+                location: "Victoria Island",
+                price: 10,
+                rating: 4.9,
+                reviews: 45,
+                image: "💪",
+                available: true
+            },
+            {
+                id: 3,
+                name: "Yoga Mat & Blocks Set",
+                category: "yoga",
+                location: "Lekki Phase 1",
+                price: 8,
+                rating: 4.7,
+                reviews: 31,
+                image: "🧘",
+                available: false
+            },
+            {
+                id: 4,
+                name: "TRX Suspension Trainer",
+                category: "suspension",
+                location: "Ikeja GRA",
+                price: 20,
+                rating: 4.6,
+                reviews: 18,
+                image: "⚖️",
+                available: true
+            },
+            {
+                id: 5,
+                name: "Kettlebell Set (3 sizes)",
+                category: "weights",
+                location: "Mainland Bridge",
+                price: 30,
+                rating: 4.9,
+                reviews: 27,
+                image: "🔔",
+                available: true
+            },
+            {
+                id: 6,
+                name: "Jump Rope & Agility Kit",
+                category: "cardio",
+                location: "Surulere",
+                price: 12,
+                rating: 4.5,
+                reviews: 39,
+                image: "🪢",
+                available: true
+            }
+        ];
+
+        // Render equipment cards
+        function renderEquipment(equipment = equipmentData) {
+            const grid = document.getElementById('equipmentGrid');
+            grid.innerHTML = equipment.map(item => `
+                <div class="equipment-card ${!item.available ? 'unavailable' : ''}" onclick="viewEquipment(${item.id})">
+                    <div class="equipment-image">
+                        ${item.image}
+                    </div>
+                    <div class="equipment-content">
+                        <h3 class="equipment-title">${item.name}</h3>
+                        <div class="equipment-location">
+                            <i data-lucide="map-pin"></i>
+                            ${item.location}
+                        </div>
+                        <div class="equipment-price">
+                            <span class="price">$${item.price}/day</span>
+                            <div class="rating">
+                                <i data-lucide="star"></i>
+                                <span>${item.rating} (${item.reviews})</span>
+                            </div>
+                        </div>
+                        ${!item.available ? '<div style="color: #e53e3e; font-weight: 600; margin-top: 0.5rem;">Currently Unavailable</div>' : ''}
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            const filtered = equipmentData.filter(item => item.category === category);
+            renderEquipment(filtered);
+            
+            // Scroll to results
+            document.getElementById('equipmentGrid').parentElement.scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Search equipment
+        function searchEquipment() {
+            const location = document.getElementById('locationInput').value;
+            const checkin = document.getElementById('checkinDate').value;
+            const checkout = document.getElementById('checkoutDate').value;
+            
+            if (!location) {
+                alert('Please enter a location to search');
+                return;
+            }
+            
+            // Simulate search results
+            const filtered = equipmentData.filter(item => 
+                item.location.toLowerCase().includes(location.toLowerCase()) ||
+                location.toLowerCase().includes('lagos')
+            );
+            
+            renderEquipment(filtered);
+            
+            // Scroll to results
+            document.getElementById('equipmentGrid').parentElement.scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // View equipment details (placeholder)
+        function viewEquipment(id) {
+            const equipment = equipmentData.find(item => item.id === id);
+            if (equipment) {
+                alert(`${equipment.name}\nLocation: ${equipment.location}\nPrice: ${equipment.price}/day\nRating: ${equipment.rating}/5 (${equipment.reviews} reviews)\n\nThis would open a detailed view with photos, availability calendar, owner info, and booking options.`);
+            }
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Set default dates
+        function setDefaultDates() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            document.getElementById('checkinDate').value = today.toISOString().split('T')[0];
+            document.getElementById('checkoutDate').value = tomorrow.toISOString().split('T')[0];
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderEquipment();
+            setDefaultDates();
+            
+            // Add smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Add loading states and animations
+        function addLoadingState(element) {
+            element.style.opacity = '0.6';
+            element.style.pointerEvents = 'none';
+        }
+
+        function removeLoadingState(element) {
+            element.style.opacity = '1';
+            element.style.pointerEvents = 'auto';
+        }
+
+        // Simulate API calls with loading states
+        function simulateAPICall(callback, delay = 1000) {
+            const grid = document.getElementById('equipmentGrid');
+            addLoadingState(grid);
+            
+            setTimeout(() => {
+                callback();
+                removeLoadingState(grid);
+            }, delay);
+        }
+
+        // Enhanced search with loading
+        function searchEquipmentEnhanced() {
+            const location = document.getElementById('locationInput').value;
+            const checkin = document.getElementById('checkinDate').value;
+            const checkout = document.getElementById('checkoutDate').value;
+            
+            if (!location) {
+                alert('Please enter a location to search');
+                return;
+            }
+            
+            simulateAPICall(() => {
+                const filtered = equipmentData.filter(item => 
+                    item.location.toLowerCase().includes(location.toLowerCase()) ||
+                    location.toLowerCase().includes('lagos')
+                );
+                
+                renderEquipment(filtered);
+                
+                // Scroll to results
+                document.getElementById('equipmentGrid').parentElement.scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+        }
+
+        // Enhanced category filter with loading
+        function filterByCategoryEnhanced(category) {
+            simulateAPICall(() => {
+                const filtered = equipmentData.filter(item => item.category === category);
+                renderEquipment(filtered);
+                
+                // Scroll to results
+                document.getElementById('equipmentGrid').parentElement.scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+        }
